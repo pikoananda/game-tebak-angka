@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Game Tebak Angka</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      width: 300px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    input[type="number"] {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    #pesan {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Tebak Angka (1-10)</h1>
+    <p>Kamu punya <span id="kesempatan">3</span> kesempatan.</p>
+    <input type="number" id="tebakan" placeholder="Masukkan angka (1-10)" min="1" max="10">
+    <button onclick="cekTebakan()">Tebak!</button>
+    <p id="pesan"></p>
+  </div>
+
+  <script>
+    let angkaRahasia = Math.floor(Math.random() * 10) + 1;
+    let kesempatan = 3;
+
+    function cekTebakan() {
+      const input = document.getElementById("tebakan");
+      const pesan = document.getElementById("pesan");
+      const sisaKesempatan = document.getElementById("kesempatan");
+      const tebakan = parseInt(input.value);
+
+      if (tebakan < 1 || tebakan > 10 || isNaN(tebakan)) {
+        pesan.textContent = "Masukkan angka antara 1 hingga 10!";
+        return;
+      }
+
+      if (tebakan === angkaRahasia) {
+        pesan.textContent = "🎉 Selamat! Kamu menebak dengan benar!";
+        input.disabled = true;
+      } else {
+        kesempatan--;
+        if (kesempatan === 0) {
+          pesan.textContent = `😢 Kesempatan habis! Angka yang benar adalah ${angkaRahasia}.`;
+          input.disabled = true;
+        } else {
+          pesan.textContent = tebakan < angkaRahasia
+            ? "Tebakanmu terlalu kecil."
+            : "Tebakanmu terlalu besar.";
+          sisaKesempatan.textContent = kesempatan;
+        }
+      }
+
+      input.value = "";
+      input.focus();
+    }
+  </script>
+</body>
+</html>
